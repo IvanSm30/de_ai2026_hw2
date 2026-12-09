@@ -68,6 +68,39 @@ def upsert_studies(cursor, rows):
     return len(execute_values(cursor, query, values, page_size=500, fetch=True))
 
 
+def update_study_history(cursor, source, snapshot_at):
+    cursor.execute(
+        """
+        UPDATE ods.study_history AS history
+        SET valid_to = %s
+        WHERE history.source = %s AND history.is_current
+          AND NOT EXISTS (
+              SELECT 1 FROM ods.studies AS study
+              WHERE study.source = history.source AND study.nct_id = history.nct_id
+                AND (study.enrollment_count, study.has_results)
+                    IS NOT DISTINCT FROM (history.enrollment_count, history.has_results)
+          )
+        """,
+        (snapshot_at, source),
+    )
+    closed = cursor.rowcount
+    cursor.execute(
+        """
+        INSERT INTO ods.study_history (source, nct_id, enrollment_count, has_results, valid_from)
+        SELECT study.source, study.nct_id, study.enrollment_count, study.has_results, %s
+        FROM ods.studies AS study
+        WHERE study.source = %s
+          AND NOT EXISTS (
+              SELECT 1 FROM ods.study_history AS history
+              WHERE history.source = study.source AND history.nct_id = study.nct_id
+                AND history.is_current
+          )
+        """,
+        (snapshot_at, source),
+    )
+    return cursor.rowcount, closed
+
+
 def apply_snapshot(source, batch_id, snapshot_at, studies):
     with warehouse_cursor() as cursor:
         cursor.execute(
@@ -91,5 +124,6 @@ def apply_snapshot(source, batch_id, snapshot_at, studies):
             (source, [row["nct_id"] for row in rows]),
         )
         deleted = cursor.rowcount
+        opened, closed = update_study_history(cursor, source, snapshot_at)
         cursor.execute("UPDATE ods.load_state SET batch_id = %s WHERE source = %s", (batch_id, source))
-        return written, deleted
+        return written, deleted, opened, closed

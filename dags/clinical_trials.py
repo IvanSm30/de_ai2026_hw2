@@ -64,8 +64,9 @@ def clinical_trials():
         if result is None:
             logger.info("Пакет %s уже применён или старше текущего. ODS без изменений.", batch["batch_id"])
         else:
-            written, deleted = result
+            written, deleted, opened, closed = result
             logger.info("ODS: добавлено или обновлено %s, удалено %s", written, deleted)
+            logger.info("SCD2: открыто версий %s, закрыто %s", opened, closed)
 
     load_ods(check_quality(extract_to_raw()))
 

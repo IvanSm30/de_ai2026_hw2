@@ -53,6 +53,7 @@ services:
     volumes:
       - warehouse_data:/var/lib/postgresql/data
       - ./sql/001_schema.sql:/docker-entrypoint-initdb.d/001_schema.sql:ro
+      - ./sql/002_study_history.sql:/docker-entrypoint-initdb.d/002_study_history.sql:ro
 
   airflow-init:
     <<: *airflow
