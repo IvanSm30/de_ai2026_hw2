@@ -1,0 +1,31 @@
+{
+  "snapshot_at": "2026-12-01T10:00:00Z",
+  "studies": [
+    {
+      "protocolSection": {
+        "identificationModule": {"nctId": "NCT99000001", "briefTitle": "Asthma inhaler follow-up"},
+        "statusModule": {"overallStatus": "COMPLETED", "startDateStruct": {"date": "2023-02"}},
+        "designModule": {"studyType": "INTERVENTIONAL", "enrollmentInfo": {"count": 60, "type": "ACTUAL"}},
+        "eligibilityModule": {"minimumAge": "18 Years"},
+        "conditionsModule": {"conditions": ["Asthma"]}
+      },
+      "hasResults": false
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {"nctId": "NCT99000002", "briefTitle": "Asthma symptom registry"},
+        "statusModule": {"overallStatus": "COMPLETED", "startDateStruct": {"date": "2022"}},
+        "designModule": {"studyType": "OBSERVATIONAL", "enrollmentInfo": {"count": 35, "type": "ACTUAL"}}
+      },
+      "hasResults": false
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {"nctId": "NCT99000003", "briefTitle": "Long-term asthma follow-up"},
+        "statusModule": {"overallStatus": "COMPLETED", "startDateStruct": {"date": "2021-04-15"}},
+        "designModule": {"enrollmentInfo": {"count": 20, "type": "ACTUAL"}}
+      },
+      "hasResults": true
+    }
+  ]
+}
