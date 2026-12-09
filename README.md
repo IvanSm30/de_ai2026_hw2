@@ -79,3 +79,12 @@ docker compose exec -T airflow-scheduler airflow dags trigger clinical_trials \
 docker compose exec -T warehouse sh -c 'psql -X -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$POSTGRES_DB"' \
   < sql/verify.sql
 ```
+
+| Запуск | Статус DAG | Добавлено или обновлено | Удалено | Строк / уникальных ключей в ODS |
+| --- | --- | ---: | ---: | ---: |
+| `sample_001` | `success` | 3 | 0 | 3 / 3 |
+| `sample_002` | `success` | 2 | 1 | 3 / 3 |
+| `sample_002_repeat` | `success` | 0 | 0 | 3 / 3 |
+| `sample_bad` | `failed` | 0 | 0 | 3 / 3 |
+
+[Логи и результаты запросов](evidence/runs.md) · [Граф DAG из Airflow](evidence/dag.png)
